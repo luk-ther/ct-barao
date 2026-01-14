@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="barao.png">
-<title>CT Barão - Centro de Treinamento</title>
+<title>CT Roberto Barão - Centro de Treinamento</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
 
@@ -59,8 +59,8 @@ nav {
     margin: auto;
     padding: 15px 30px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    position: relative;
 }
 
 nav h1 {
@@ -71,7 +71,10 @@ nav h1 {
 
 nav ul {
     display: flex;
-    gap: 20px;
+    gap: 30px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 nav ul li {
@@ -101,6 +104,8 @@ nav ul li a:hover::after {
 }
 
 .toggle {
+    position: absolute;
+    right: 30px;
     cursor: pointer;
     background: var(--primary);
     color: #fff;
@@ -109,14 +114,42 @@ nav ul li a:hover::after {
     border-radius: 20px;
 }
 
+
 /* HERO */
 .hero {
     height: 100vh;
-    background: linear-gradient(to right, rgba(0,0,0,0.85), rgba(0,0,0,0.3)),
-    url('https://images.unsplash.com/photo-1605296867304-46d5465a13f1') center/cover no-repeat;
+    position: relative;
+    overflow: hidden;
     display: flex;
     align-items: center;
 }
+
+/* Imagens do carrossel */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    animation: carousel 15s infinite;
+    z-index: 1;
+}
+
+/* Overlay escuro */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.85), rgba(0,0,0,0.3));
+    z-index: 2;
+}
+
+/* Conteúdo acima do carrossel */
+.hero-content {
+    position: relative;
+    z-index: 3;
+}
+
 
 .hero-content {
     max-width: 1200px;
@@ -189,6 +222,34 @@ footer {
     from { opacity: 0; transform: translateY(80px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+@keyframes carousel {
+    0% {
+        background-image: url("https://i.pinimg.com/1200x/19/21/22/192122ed50e8b677efd90a3070b6c756.jpg");
+    }
+    33% {
+        background-image: url("https://i.pinimg.com/736x/43/e1/1b/43e11b97cb434f11255a45ccb5c94c67.jpg");
+    }
+    66% {
+        background-image: url("https://i.pinimg.com/1200x/75/5c/90/755c90a21cb39e30a0fec46185d3774d.jpg");
+    }
+    100% {
+        background-image: url("https://i.pinimg.com/1200x/19/21/22/192122ed50e8b677efd90a3070b6c756.jpg");
+    }
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 45px;
+    height: auto;
+}
+
+
 </style>
 </head>
 
@@ -196,11 +257,13 @@ footer {
 
 <header>
 <nav>
-    <h1>CT Barão</h1>
+<div class="logo">
+    <img src="barao.png" alt="Logo CT Roberto Barão">
+    <h1>CT Roberto Barão</h1>
+</div>
     <ul>
         <li><a href="#muaythai">Muay Thai</a></li>
         <li><a href="#jiujitsu">Jiu-Jitsu</a></li>
-        <li><a href="#cardio">Cardiobox</a></li>
         <li><a href="#boxe">Boxe</a></li>
     </ul>
     <button class="toggle" onclick="toggleTheme()">🌙 / ☀️</button>
@@ -209,7 +272,7 @@ footer {
 
 <section class="hero">
 <div class="hero-content">
-    <h2>Centro de Treinamento CT Barão</h2>
+    <h2>Centro de Treinamento Roberto Barão</h2>
     <p>Disciplina, superação e excelência. Um espaço criado para transformar corpos, mentes e atitudes através das artes marciais e do treinamento físico de alto nível.</p>
 </div>
 </section>
@@ -217,41 +280,32 @@ footer {
 <section id="muaythai">
 <h2 class="section-title">Muay Thai</h2>
 <div class="card">
-<p>O Muay Thai é muito mais do que uma arte marcial. No CT Barão, ele é ensinado como um verdadeiro estilo de vida, baseado na disciplina, no respeito e na constante evolução física e mental. Cada treino é estruturado para desenvolver força, resistência, técnica e controle emocional.</p>
+<p>O Muay Thai é muito mais do que uma arte marcial. No CT Roberto Barão, ele é ensinado como um verdadeiro estilo de vida, baseado na disciplina, no respeito e na constante evolução física e mental. Cada treino é estruturado para desenvolver força, resistência, técnica e controle emocional.</p>
 <p>Nossas aulas abrangem desde fundamentos básicos, como postura, movimentação e golpes tradicionais, até treinos avançados com combinações, clinch, joelhadas e cotoveladas. O aluno evolui de forma segura e progressiva, respeitando seu próprio ritmo.</p>
-<p>Além do aspecto técnico, o Muay Thai no CT Barão promove autoconfiança, foco e resiliência. É uma modalidade completa, ideal para quem busca alto gasto calórico, condicionamento físico e aprendizado marcial real.</p>
+<p>Além do aspecto técnico, o Muay Thai no CT Roberto Barão promove autoconfiança, foco e resiliência. É uma modalidade completa, ideal para quem busca alto gasto calórico, condicionamento físico e aprendizado marcial real.</p>
 </div>
 </section>
 
 <section id="jiujitsu">
 <h2 class="section-title">Jiu-Jitsu</h2>
 <div class="card">
-<p>O Jiu-Jitsu Brasileiro é uma das artes marciais mais eficazes do mundo, e no CT Barão ele é tratado com profundo respeito à sua filosofia. Aqui, ensinamos que técnica, estratégia e inteligência superam força bruta.</p>
+<p>O Jiu-Jitsu Brasileiro é uma das artes marciais mais eficazes do mundo, e no CT Roberto Barão ele é tratado com profundo respeito à sua filosofia. Aqui, ensinamos que técnica, estratégia e inteligência superam força bruta.</p>
 <p>As aulas são organizadas para atender desde iniciantes até atletas avançados, abordando quedas, passagens de guarda, finalizações, controle de posições e defesa pessoal. Tudo é ensinado de forma didática e progressiva.</p>
 <p>Além dos benefícios físicos, o Jiu-Jitsu desenvolve raciocínio rápido, paciência e controle emocional. Cada treino é um desafio mental e corporal, preparando o aluno para situações dentro e fora do tatame.</p>
-</div>
-</section>
-
-<section id="cardio">
-<h2 class="section-title">Cardiobox</h2>
-<div class="card">
-<p>O Cardiobox é a combinação perfeita entre artes marciais e treinamento cardiovascular intenso. No CT Barão, essa modalidade é pensada para quem busca emagrecimento, condicionamento físico e muita energia.</p>
-<p>Os treinos utilizam movimentos inspirados no boxe e no muay thai, executados em alta intensidade, acompanhados de música motivadora. Não há contato físico, tornando o Cardiobox acessível para todos os níveis.</p>
-<p>É uma aula dinâmica, divertida e extremamente eficaz, capaz de melhorar resistência, coordenação motora e saúde cardiovascular, tudo em um ambiente motivador e profissional.</p>
 </div>
 </section>
 
 <section id="boxe">
 <h2 class="section-title">Boxe</h2>
 <div class="card">
-<p>O Boxe no CT Barão é ensinado como ciência do movimento, precisão e estratégia. Trabalhamos desde a base, postura, deslocamento e defesa, até combinações avançadas e leitura de adversário.</p>
+<p>O Boxe no CT Roberto Barão é ensinado como ciência do movimento, precisão e estratégia. Trabalhamos desde a base, postura, deslocamento e defesa, até combinações avançadas e leitura de adversário.</p>
 <p>Nossos treinos desenvolvem agilidade, reflexos, resistência muscular e condicionamento cardiovascular. Cada aula é cuidadosamente planejada para extrair o melhor desempenho do aluno.</p>
-<p>Mais do que um esporte, o Boxe fortalece a mente, melhora a concentração e constrói uma mentalidade vencedora, alinhada com os valores do CT Barão.</p>
+<p>Mais do que um esporte, o Boxe fortalece a mente, melhora a concentração e constrói uma mentalidade vencedora, alinhada com os valores do CT Roberto Barão.</p>
 </div>
 </section>
 
 <footer>
-<p>© 2026 - CT Barão | Centro de Treinamento</p>
+<p>© 2026 - CT Roberto Barão | Centro de Treinamento</p>
 </footer>
 
 <script>
